@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Video {
+  id          String   @id @default(cuid())
+  title       String
+  filename    String
+  originalName String
+  mimetype    String
+  size        Int
+  path        String
+  duration    Float?
+  thumbnail   String?
+  isActive    Boolean  @default(true)
+  uploadedAt  DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  playCount   Int      @default(0)
+  
+  @@map("videos")
+}
+
+model PlaylistSettings {
+  id        String   @id @default(cuid())
+  autoplay  Boolean  @default(true)
+  loop      Boolean  @default(true)
+  muted     Boolean  @default(true)
+  volume    Float    @default(0.0)
+  shuffle   Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+  
+  @@map("playlist_settings")
+}
